@@ -16,7 +16,7 @@ All text lives in `site/i18n/en.json`, `ru.json` and `kk.json` (identical keys, 
 | Skills list (technology names) | — | — | — | Me | Me | Public, not translated (proper names) |
 | Experience: QA internship, Bit Lab course, first-year mentoring, Cities Deliver grant team | ✓ | ✓ | ✓ | Me | Me | Public (internship company omitted) |
 | Highlights: team Java project with 64 tests; RIPE Atlas ISP study | ✓ | ✓ | ✓ | Me | Me (team project credited as team) | Public |
-| Completed and current subjects | ✓ | ✓ | ✓ | Me | Me | Public (no grades) |
+| Completed and current subjects (names only, grouped) | ✓ | ✓ | ✓ | My official KBTU transcript (Office of the Registrar) | Me | Public — grades, GPA, credits and student ID omitted |
 | Future plans: backend engineer, move to the USA | ✓ | ✓ | ✓ | Me | Me | Public |
 | Contact: GitHub `AslanMalik`, Telegram `@asa271` | ✓ | ✓ | ✓ | Me | Me | Public |
 | Contact form recipient: my university email `as_malik@kbtu.kz` | — | — | — | Me | Me | Public (university address, not personal) |
