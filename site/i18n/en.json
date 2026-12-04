@@ -25,7 +25,7 @@
   "education.school.detail": "Secondary school, graduated before entering KBTU",
   "projects.title": "Projects",
   "projects.repo": "Repository",
-  "projects.private": "Repository private",
+  "projects.private": "Source code not published yet",
   "projects.newTab": "(opens in a new tab)",
   "projects.p1.name": "Football Manager",
   "projects.p1.desc": "A web application for managing football teams, built as my Spring Boot final project: a REST API, server-rendered pages and Spring Security.",

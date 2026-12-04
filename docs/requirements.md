@@ -118,3 +118,17 @@ Three time-boxed sprints, each ending with a working, tested increment.
 
 Definition of done for every backlog item: tests written first and passing, a meaningful commit,
 no placeholder text, and the related requirement IDs updated in `docs/traceability.md`.
+
+## 10. Teacher supervision checkpoints
+
+The brief defines five checkpoints (requirements, design, prototype, quality, launch).
+No supervision checkpoint meeting took place with the teacher during this project, so there is
+no teacher feedback to record. I used the same five gates as self-review points instead:
+
+| Checkpoint | What I reviewed | What changed afterwards |
+|---|---|---|
+| #01 Requirements | Scope, public/private content, stories, criteria, backlog | Full brief received mid-project: added user stories US-01–US-08, AC-01–AC-12, IDs in FR-01 format and FR-10 (privacy statement) |
+| #02 Design | Sitemap, wireframes, UML, architecture, language plan | Interests moved into the About section; the brief's list had no separate section for them |
+| #03 Prototype | Local version, repository structure, risks | Translation failure notice made language-neutral; menu made usable without JavaScript |
+| #04 Quality | Traceability, tests, AI review, corrections | 5 review suggestions accepted, 3 corrected, 1 rejected (see `docs/ai-review.md`) |
+| #05 Launch | Public URL, evidence, reflection | See `docs/launch/` |
