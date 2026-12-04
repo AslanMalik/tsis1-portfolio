@@ -49,7 +49,7 @@ I checked every finding myself before deciding on it. A fix counts only when a r
 ### R1 — The live header/404 test cannot work on InfinityFree (Important)
 - **Finding:** InfinityFree's free tier answers every non-browser client with an `aes.js` / `__test` cookie challenge, so a `urllib` test would check the challenge page and not my site.
 - **My verification:** InfinityFree's own forum confirms it: the check covers every URL on a free site, and clients that cannot run JavaScript get the challenge page.
-- **Correction:** the reviewer suggested Playwright for the headers only. I moved *all* live checks into Playwright: headers, the 404 status and text, the HTTP → HTTPS redirect, and HSTS. I also stopped treating them as "header checks with curl" in the README.
+- **Correction:** the reviewer suggested Playwright for the headers only. I moved *all* live checks into Playwright: headers, the 404 status and text, the HTTP → HTTPS redirect, and HSTS.
 - **Evidence:** `test_live_404_and_headers` (runs after deployment with `BASE_URL`).
 
 ### R10 — No `Strict-Transport-Security` header
