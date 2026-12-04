@@ -1,0 +1,19 @@
+Software Engineering - TSIS #01 - Malik Aslan
+
+Public HTTPS URL:     https://aslanmalik.freedev.app
+Languages:            https://aslanmalik.freedev.app/?lang=kk
+                      https://aslanmalik.freedev.app/?lang=ru
+                      https://aslanmalik.freedev.app/?lang=en
+Repository:           https://github.com/AslanMalik/tsis1-portfolio
+Final commit:         {COMMIT} (tag v1.0)
+Launch date:          2026-12-04
+Vibe-coding platform: Claude Code (Claude Opus 5.5) with the superpowers skills
+
+Test credentials:     none - the site has no login.
+
+Known limitations:
+- Translations are applied by JavaScript; with JavaScript disabled the page shows English (menu and content still work).
+- The contact form opens the visitor's own email app (mailto:); free hosting does not send mail from the server.
+- InfinityFree free hosting: no uptime guarantee, a daily hit limit, and a JavaScript cookie check (__test) in front of the site, so command-line tools like curl cannot read it; browsers work normally.
+- The QazaqLearn project card has no repository link yet (code not published).
+- Minor: if the mobile menu is open and the window is resized to desktop and back, the menu stays open.
