@@ -1,4 +1,4 @@
-"""T15 + security checks — 404 page, no inline code, no secrets (FR8, NFR4, NFR5)."""
+"""T15 + security checks — 404 page, no inline code, no secrets (FR-08, NFR-04, NFR-05)."""
 import re
 import subprocess
 import pytest

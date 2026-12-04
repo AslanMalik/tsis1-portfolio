@@ -1,4 +1,4 @@
-"""T16, T17 — accessibility and performance budgets (NFR3, NFR6)."""
+"""T16, T17 — accessibility and performance budgets (NFR-03, NFR-06)."""
 from pathlib import Path
 
 import pytest

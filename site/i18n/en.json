@@ -76,5 +76,6 @@
   "form.error.nameRequired": "Please enter your name.",
   "form.error.emailInvalid": "Please enter a valid email address.",
   "form.error.messageLength": "The message must be between 10 and 1000 characters.",
-  "footer.text": "© 2026 Aslan Malik. Built as an individual study project at KBTU."
+  "footer.text": "© 2026 Aslan Malik. Built as an individual study project at KBTU.",
+  "privacy.text": "Privacy: this site has no analytics or trackers; the only cookie is a technical security check set by the free host. The form only opens your own email app — nothing you type is stored on this server. I publish no phone number, address, grades or documents."
 }

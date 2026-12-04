@@ -1,4 +1,4 @@
-"""T03, T10, T11 — responsive layout and navigation (FR5, NFR1, NFR2)."""
+"""T03, T10, T11 — responsive layout and navigation (FR-05, NFR-01, NFR-02)."""
 import pytest
 
 from conftest import open_site

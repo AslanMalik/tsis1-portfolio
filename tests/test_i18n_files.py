@@ -1,4 +1,4 @@
-"""T09 — translation files are complete and consistent (NFR7)."""
+"""T09 — translation files are complete and consistent (NFR-07)."""
 import json
 import re
 

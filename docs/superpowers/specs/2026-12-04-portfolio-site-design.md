@@ -265,3 +265,15 @@ responses.
 Exact colours/spacing/typography scale, wording of UI microcopy (then
 reviewed by the author), test file organisation, icon set (open-licensed
 and listed), animation details.
+
+## 15. Addendum (2026-12-04, full brief received)
+
+The complete TSIS #01 brief adds these requirements:
+
+- IDs in the form FR-01, NFR-01, US-01, AC-01; at least 6 user stories with Given/When/Then criteria; a record of what changed after each teacher supervision checkpoint (5 checkpoints: requirements, design, prototype, quality, launch).
+- Save the exact initial prompt and the first usable AI output (T4).
+- Manual user testing with at least one other person, with evidence, defects and corrections (T6); a backup of the source files.
+- A short privacy statement on the site (required content) → new FR-10.
+- Release tag/archive, launch date, screenshots, hosting limitations and a 400–600 word reflection (T8).
+- Submission: 01_Report.pdf (requirements, backlog, ethics, design decisions, diagrams, traceability, test evidence, launch evidence, reflection), 02 repository link, 03_AI_Evidence.pdf (exact prompts and complete responses for ≥6 exchanges + evaluation; tool, date, prompt summary, output used, problems found, changes made, verification sources), 04_Demo.txt. The email subject is `Software Engineering - TSIS #01 - Malik Aslan`. Deadline 2026-12-06 23:59:59. The vibe-coding platform used must be named: Claude Code.
+- Extra design reference: karpathy.ai (chronological storytelling, restrained design).

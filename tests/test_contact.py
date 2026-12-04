@@ -1,4 +1,4 @@
-"""T13, T14 — validated contact form with translated errors (FR7)."""
+"""T13, T14 — validated contact form with translated errors (FR-07)."""
 import json
 from urllib.parse import unquote
 
