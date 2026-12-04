@@ -3,7 +3,7 @@
 A one-page personal website in Kazakh, Russian and English, built for TSIS #01
 (Software Engineering, KBTU) through a documented AI-assisted workflow.
 
-- Live site: https://aslanmalik.example (updated after deployment)
+- Live site: https://aslanmalik.freedev.app
 - Requirements: [docs/requirements.md](docs/requirements.md)
 - Design: [docs/design/](docs/design/) · UML: [docs/uml/](docs/uml/)
 - Traceability: [docs/traceability.md](docs/traceability.md)
@@ -36,8 +36,8 @@ python -m pytest
 python -m pytest --browser chromium --browser firefox --browser webkit
 
 # against the live site, including deployed-only checks
-BASE_URL=https://<subdomain> python -m pytest            # bash
-$env:BASE_URL="https://<subdomain>"; python -m pytest    # PowerShell
+BASE_URL=https://aslanmalik.freedev.app python -m pytest            # bash
+$env:BASE_URL="https://aslanmalik.freedev.app"; python -m pytest    # PowerShell
 ```
 
 ## Deploy (InfinityFree)
