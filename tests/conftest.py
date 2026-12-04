@@ -54,7 +54,7 @@ def pytest_collection_modifyitems(config, items):
 
 
 def open_site(page, base_url, query=""):
-    """Open the home page and wait until i18n has applied a language (if i18n.js is present)."""
+    """Open the home page and wait for the network to go idle (translation JSON included)."""
     page.goto(f"{base_url}/{query}")
     page.wait_for_load_state("networkidle")
 

@@ -1,9 +1,6 @@
 """T15 + security checks — 404 page, no inline code, no secrets (FR8, NFR4, NFR5)."""
 import re
 import subprocess
-import urllib.request
-from urllib.error import HTTPError
-
 import pytest
 
 from conftest import SITE_DIR
@@ -15,7 +12,8 @@ def test_404_page(page, base_url):
     page.goto(f"{base_url}/404.html")
     for lang in ("kk", "ru", "en"):
         assert page.locator(f'main div[lang="{lang}"] > h1').count() == 1, lang
-    assert page.locator('a[href="/"]').count() >= 1
+    for lang in ("kk", "ru", "en"):
+        assert page.locator(f'main div[lang="{lang}"] a[href="/?lang={lang}"]').count() == 1, lang
     assert page.evaluate("document.head.firstElementChild.outerHTML").lower().startswith('<meta charset="utf-8"')
 
 
@@ -45,16 +43,28 @@ def test_no_secrets_in_repo():
 
 
 @pytest.mark.deployed
-def test_live_404_and_headers(base_url):
-    try:
-        urllib.request.urlopen(f"{base_url}/does-not-exist-{id(base_url)}")
-        raise AssertionError("expected 404")
-    except HTTPError as err:
-        assert err.code == 404
-        assert "404" in err.read().decode("utf-8", "ignore")
-    with urllib.request.urlopen(f"{base_url}/") as res:
-        assert "default-src 'self'" in (res.headers.get("Content-Security-Policy") or "")
-        assert res.headers.get("X-Content-Type-Options") == "nosniff"
+def test_live_404_and_headers(page, base_url):
+    """Live checks go through a real browser: InfinityFree's free tier answers non-browser
+    clients (curl, urllib) with an aes.js cookie challenge instead of the site (AI review R1)."""
+    page.goto(f"{base_url}/")
+    page.wait_for_load_state("networkidle")
+    assert page.url.startswith("https://")
+    response = page.goto(f"{base_url}/?lang=en")
+    headers = response.all_headers()
+    assert "default-src 'self'" in headers.get("content-security-policy", "")
+    assert headers.get("x-content-type-options") == "nosniff"
+    assert "max-age=" in headers.get("strict-transport-security", "")
+    missing = page.goto(f"{base_url}/does-not-exist-404-check")
+    assert missing.status == 404
+    assert page.locator('main div[lang="en"] h1').text_content() == "Page not found"
     http_url = base_url.replace("https://", "http://", 1)
-    with urllib.request.urlopen(http_url + "/") as res:
-        assert res.geturl().startswith("https://")
+    page.goto(f"{http_url}/")
+    assert page.url.startswith("https://")
+
+
+@pytest.mark.deployed
+def test_live_contact_email_configured(page, base_url):
+    """Release gate (AI review, corrected): the live form must have a real recipient."""
+    page.goto(f"{base_url}/")
+    address = page.get_attribute("#contact-form", "data-contact-email") or ""
+    assert re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", address)
