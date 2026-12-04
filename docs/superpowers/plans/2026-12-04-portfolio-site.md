@@ -219,3 +219,19 @@
 - [ ] **Step 3:** `03_AI_Evidence.pdf`: ≥6 exchanges from this session (planning, implementation, testing, debugging, refactoring, review) with exact prompts and complete responses, tool = Claude Code + superpowers, model name, plus the author's evaluation of each.
 - [ ] **Step 4:** Final verification (superpowers:verification-before-completion): full test run local + deployed passes; `git log --oneline` shows meaningful messages; no TODO in repo.
 - [ ] **Step 5: Commit** `docs: traceability matrix and submission package`; create `git bundle create D:/tsis1-portfolio/tsis1-portfolio.bundle --all` copy for the author to clone and push to GitHub.
+
+---
+
+## Addendum tasks (full brief, 2026-12-04)
+
+### Task 13: Requirement IDs, user stories, privacy statement — done in branch `docs/full-brief`
+- IDs renamed to FR-01/NFR-01; US-01–US-08 and AC-01–AC-12 added to `docs/requirements.md`; FR-10 privacy statement with `test_privacy_statement_present`.
+
+### Task 14: Manual user test (author gate: a second person)
+- One other person runs `docs/manual-test.md` on their phone and on a laptop; record findings, defects, corrections.
+
+### Task 15: Release and launch evidence (after Task 11)
+- `git tag v1.0`, `git bundle` backup to D:, screenshots of the live site (desktop + mobile, all three languages) into `docs/launch/`.
+
+### Task 16: 01_Report.pdf
+- Built from the docs; includes teacher checkpoint record, the first-prompt evidence, the 400–600 word reflection (written from the author's notes) and the traceability table.

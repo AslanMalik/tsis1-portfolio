@@ -3,7 +3,7 @@
 - **Date:** 2026-12-04
 - **Reviewer:** an AI review agent (Claude Code, Claude Opus model), run with the superpowers `requesting-code-review` skill in read-only mode
 - **Scope:** commits `4b545c1..2bda8a8`: everything under `site/` and `tests/`, plus the docs
-- **Criteria:** requirements (FR1–FR9, NFR1–NFR8), security, accessibility, maintainability
+- **Criteria:** requirements (FR-01–FR-09, NFR-01–NFR-08), security, accessibility, maintainability
 - **Verdict:** "With fixes". No critical issues, 2 important, 8 minor.
 
 I checked every finding myself before deciding on it. A fix counts only when a regression test failed before the change and passes after it (`tests/test_review_fixes.py` and the updated tests listed below).
@@ -59,7 +59,7 @@ I checked every finding myself before deciding on it. A fix counts only when a r
 
 ### Empty contact email (reviewer comment on my ruling)
 - **Finding:** a strict-xfail test keeps the suite green while the form has no recipient. The reviewer suggested hiding the form, or making the check block release.
-- **Correction:** I made it a release gate, not a hidden form. `test_live_contact_email_configured` runs against the live site and fails until a real address is set. Hiding the form would silently drop FR7.
+- **Correction:** I made it a release gate, not a hidden form. `test_live_contact_email_configured` runs against the live site and fails until a real address is set. Hiding the form would silently drop FR-07.
 
 ## Rejected
 

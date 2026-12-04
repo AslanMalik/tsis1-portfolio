@@ -41,5 +41,5 @@ Source of truth: `docs/superpowers/specs/2026-12-04-portfolio-site-design.md` an
 
 ## Acceptance criteria
 
-All of FR1–FR9 and NFR1–NFR8 in `docs/requirements.md`, each traced to a test in
+All of FR-01–FR-10 and NFR-01–NFR-08 in `docs/requirements.md`, each traced to a test in
 `docs/traceability.md`. `python -m pytest` must pass before any merge.

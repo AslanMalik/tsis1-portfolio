@@ -326,6 +326,8 @@ main:focus { outline: none; }
   .site-nav a { font-size: 0.85rem; }
 }
 
+.privacy-note { margin-top: var(--space-3); color: var(--muted); font-size: 0.9rem; max-width: 36rem; }
+
 /* 404 page */
 .not-found { max-width: 40rem; }
 .not-found .code { font-size: 4rem; font-weight: 800; color: var(--accent); margin: 0; }

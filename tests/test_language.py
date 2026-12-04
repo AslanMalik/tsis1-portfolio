@@ -1,4 +1,4 @@
-"""T04–T08, T20 — trilingual switching, persistence, fallback (FR2, FR3, FR4, FR9)."""
+"""T04–T08, T20 — trilingual switching, persistence, fallback (FR-02, FR-03, FR-04, FR-09)."""
 import json
 
 import pytest
