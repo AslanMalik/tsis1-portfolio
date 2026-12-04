@@ -5,7 +5,7 @@ Languages:            https://aslanmalik.freedev.app/?lang=kk
                       https://aslanmalik.freedev.app/?lang=ru
                       https://aslanmalik.freedev.app/?lang=en
 Repository:           https://github.com/AslanMalik/tsis1-portfolio
-Final commit:         ca54f38 (tag v1.0)
+Final commit:         7c53ceb (tag v1.1)
 Launch date:          2026-12-04
 Vibe-coding platform: Claude Code (Claude Opus 5.5) with the superpowers skills
 

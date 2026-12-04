@@ -101,7 +101,7 @@ def render(html_body, out, title):
 
 
 if __name__ == "__main__":
-    commit = subprocess.run(["git", "rev-parse", "--short", "v1.0^{commit}"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or \
+    commit = subprocess.run(["git", "rev-parse", "--short", "v1.1^{commit}"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or \
         subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     render(report_html(commit), SUB / "01_Report.pdf", "TSIS 01 Report — Malik Aslan")
     render(to_html((SUB / "03_AI_Evidence.md").read_text(encoding="utf-8")), SUB / "03_AI_Evidence.pdf", "TSIS 01 AI Evidence — Malik Aslan")

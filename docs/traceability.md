@@ -3,7 +3,7 @@
 Results come from `docs/test-runs/local-chrome-2026-12-04.txt` (47 passed, 6 deployed-only skipped
 locally), `docs/launch/live-checks.md` (live checks L1–L8), the deployed run on my PC
 (`docs/test-runs/deployed-*.txt`) and the manual test (`docs/manual-test.md`).
-Release: tag `v1.0`.
+Release: tag `v1.1`.
 
 ## Acceptance criteria → tests
 
