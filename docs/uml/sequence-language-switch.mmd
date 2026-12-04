@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Switcher button
+    participant I as i18n.js
+    participant S as Server (i18n/*.json)
+    participant D as DOM
+    participant L as localStorage
+    V->>B: click "ENG"
+    B->>I: setLang("en")
+    alt en not cached
+        I->>S: GET /i18n/en.json
+        S-->>I: 200 JSON
+    end
+    I->>D: replace data-i18n text, set html lang, title, meta
+    I->>L: setItem("lang", "en")
+    I->>D: history.replaceState(?lang=en), aria-pressed
+    I-->>D: dispatch "langchange"
+    opt fetch fails
+        I->>D: keep current text, show #i18n-notice
+    end

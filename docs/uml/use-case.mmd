@@ -1,0 +1,19 @@
+flowchart LR
+    V((Visitor))
+    subgraph Site["Portfolio website"]
+        UC1([Read sections])
+        UC2([Switch language kk/ru/en])
+        UC3([Open project repository])
+        UC4([Send contact message])
+        UC5([Navigate with mobile menu])
+        UC6([See 404 page for unknown URL])
+        UC7([Validate form input])
+    end
+    V --> UC1
+    V --> UC2
+    V --> UC3
+    V --> UC4
+    V --> UC5
+    V --> UC6
+    UC4 -. include .-> UC7
+    UC3 -. external .-> GH[(GitHub)]
