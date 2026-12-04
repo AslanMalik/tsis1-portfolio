@@ -1,1 +1,8 @@
 .superpowers/
+__pycache__/
+.pytest_cache/
+test-results/
+.venv/
+*.log
+.env
+ftp*.txt

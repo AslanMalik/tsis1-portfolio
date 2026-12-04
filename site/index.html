@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Aslan Malik — Information Systems student and backend developer</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Personal website of Aslan Malik, Information Systems student at KBTU in Almaty: education, projects, skills and contacts.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about">Aslan Malik</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-i18n="nav.menu">Menu</button>
+      <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#achievements" data-i18n="nav.achievements">Highlights</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Language">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </div>
+    <p id="i18n-notice" class="notice" role="status" hidden data-i18n="notice.i18nFailed">Sorry, this translation could not be loaded. The page stays in the current language.</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="about" class="section hero" aria-labelledby="about-title">
+      <div class="container hero-inner">
+        <img class="portrait" src="img/aslan.webp" width="355" height="474" data-i18n-attr="alt:about.photoAlt" alt="Portrait of Aslan Malik">
+        <div>
+          <h1 id="about-title" data-i18n="about.title">Aslan Malik</h1>
+          <p class="role" data-i18n="about.role">Information Systems student at KBTU · aspiring backend developer</p>
+          <p data-i18n="about.intro">I am a third-year student at Kazakh-British Technical University in Almaty. I build backend services with Java and Python, test software during my QA internship, and mentor first-year students.</p>
+          <h2 class="subheading" data-i18n="interests.title">Interests</h2>
+          <p data-i18n="interests.text">Chess and football.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div class="container">
+        <h2 id="education-title" data-i18n="education.title">Education</h2>
+        <ul class="timeline">
+          <li>
+            <h3 data-i18n="education.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
+            <p data-i18n="education.kbtu.detail">School of Information Technology and Engineering · Bachelor's programme in Information Systems · 3rd year, expected graduation 2028</p>
+          </li>
+          <li>
+            <h3 data-i18n="education.school.name">School No. 121</h3>
+            <p data-i18n="education.school.detail">Secondary school, graduated before entering KBTU</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
+        <div class="cards">
+          <article class="project card">
+            <h3 data-i18n="projects.p1.name">Football Manager</h3>
+            <p data-i18n="projects.p1.desc">A web application for managing football teams, built as my Spring Boot final project: a REST API, server-rendered pages and Spring Security.</p>
+            <p class="stack" data-i18n="projects.p1.stack">Java · Spring Boot · Spring Data JPA · Spring Security · Thymeleaf · Liquibase · MapStruct · Docker</p>
+            <a class="project-link" href="https://github.com/AslanMalik/FootBallManager" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.repo">Repository</span> <span class="visually-hidden" data-i18n="projects.newTab">(opens in a new tab)</span></a>
+          </article>
+          <article class="project card">
+            <h3 data-i18n="projects.p2.name">PersonalTaskTracker</h3>
+            <p data-i18n="projects.p2.desc">A full-stack task tracker built with a teammate: an Angular client and a Django REST API with JWT authentication, filtering and rate limiting.</p>
+            <p class="stack" data-i18n="projects.p2.stack">Angular · TypeScript · Django REST Framework · JWT</p>
+            <a class="project-link" href="https://github.com/AslanMalik/Personal-Task-Tracker" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.repo">Repository</span> <span class="visually-hidden" data-i18n="projects.newTab">(opens in a new tab)</span></a>
+          </article>
+          <article class="project card">
+            <h3 data-i18n="projects.p3.name">QazaqLearn</h3>
+            <p data-i18n="projects.p3.desc">A Duolingo-style language-learning app I am building now, with an AI chat for practice. Work in progress since November 2026.</p>
+            <p class="stack" data-i18n="projects.p3.stack">Python · FastAPI</p>
+            <span class="project-private" data-i18n="projects.private">Source code not published yet</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 id="skills-title" data-i18n="skills.title">Skills</h2>
+        <div class="skill-groups">
+          <div>
+            <h3 data-i18n="skills.backend">Backend</h3>
+            <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Spring Data JPA</li><li>Spring Security</li><li>Python</li><li>FastAPI</li><li>Django REST Framework</li></ul>
+          </div>
+          <div>
+            <h3 data-i18n="skills.data">Databases</h3>
+            <ul class="chips"><li>PostgreSQL</li><li>SQL</li><li>MongoDB</li><li>Liquibase</li></ul>
+          </div>
+          <div>
+            <h3 data-i18n="skills.testing">Testing and tools</h3>
+            <ul class="chips"><li>JUnit</li><li>pytest</li><li>Git</li><li>Docker</li></ul>
+          </div>
+          <div>
+            <h3 data-i18n="skills.frontend">Frontend</h3>
+            <ul class="chips"><li>Angular</li><li>TypeScript</li><li>HTML</li><li>CSS</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="container">
+        <h2 id="experience-title" data-i18n="experience.title">Experience and activities</h2>
+        <ul class="timeline">
+          <li><h3 data-i18n="experience.qa.name">QA intern</h3><p data-i18n="experience.qa.detail">Testing software in a development team, 2026 – present.</p></li>
+          <li><h3 data-i18n="experience.bitlab.name">Java Developer course, Bit Lab</h3><p data-i18n="experience.bitlab.detail">Spring Boot, JPA, Spring Security, Docker, JUnit — studied alongside university.</p></li>
+          <li><h3 data-i18n="experience.mentor.name">Mentor for first-year students, KBTU</h3><p data-i18n="experience.mentor.detail">I help a group of first-year students settle into university life and their studies.</p></li>
+          <li><h3 data-i18n="experience.grant.name">KBTU team, Cities Deliver grant application</h3><p data-i18n="experience.grant.detail">Joint application with the Almaty city administration; I evaluated and scored the candidate ideas.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="achievements" class="section" aria-labelledby="achievements-title">
+      <div class="container">
+        <h2 id="achievements-title" data-i18n="achievements.title">Highlights and completed subjects</h2>
+        <div class="two-col">
+          <div>
+            <h3 data-i18n="achievements.highlightsTitle">Highlights</h3>
+            <ul class="bullets">
+              <li data-i18n="achievements.h1">Team Java project — an information system for a research university: I handled UML design, implementation, documentation and a suite of 64 automated tests.</li>
+              <li data-i18n="achievements.h2">Network research project — compared the performance of three Kazakhstani internet providers with RIPE Atlas measurements and Python charts.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="achievements.subjectsTitle">Completed subjects</h3>
+            <ul class="bullets">
+              <li data-i18n="achievements.s1">Object-Oriented Programming (Java)</li>
+              <li data-i18n="achievements.s2">Web Development (Angular, Django)</li>
+              <li data-i18n="achievements.s3">IT Infrastructure and Computer Networks</li>
+              <li data-i18n="achievements.s4">Data Science and Analytics</li>
+            </ul>
+            <h3 data-i18n="achievements.currentTitle">Studying this semester</h3>
+            <p data-i18n="achievements.current">Software Engineering · Cybersecurity Foundations · Enterprise Architecture · Computer Systems and Architecture · Information Systems</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section" aria-labelledby="plans-title">
+      <div class="container">
+        <h2 id="plans-title" data-i18n="plans.title">Future plans</h2>
+        <p data-i18n="plans.text">I want to grow into a strong backend engineer and, in the long run, move to the United States to work in the tech industry.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.intro">The fastest way to reach me is Telegram. You can also leave a message using the form.</p>
+        <ul class="contact-links">
+          <li><a href="https://github.com/AslanMalik" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">GitHub</a></li>
+          <li><a href="https://t.me/asa271" target="_blank" rel="noopener noreferrer" data-i18n="contact.telegram">Telegram</a></li>
+        </ul>
+        <form id="contact-form" class="contact-form" novalidate data-contact-email="as_malik@kbtu.kz">
+          <div class="field">
+            <label for="cf-name" data-i18n="form.name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="cf-name-error">
+            <p id="cf-name-error" class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email" data-i18n="form.email">Your email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="cf-email-error">
+            <p id="cf-email-error" class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message" data-i18n="form.message">Message</label>
+            <textarea id="cf-message" name="message" maxlength="1000" aria-describedby="cf-message-error"></textarea>
+            <p id="cf-message-error" class="error" aria-live="polite"></p>
+          </div>
+          <button class="btn" type="submit" data-i18n="form.submit">Send</button>
+        </form>
+        <p class="privacy-note" data-i18n="privacy.text">Privacy: this site has no analytics or trackers; the only cookie is a technical security check set by the free host. The form only opens your own email app — nothing you type is stored on this server. I publish no phone number, address, grades or documents.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.text">© 2026 Aslan Malik. Built as an individual study project at KBTU.</p>
+    </div>
+  </footer>
+</body>
+</html>

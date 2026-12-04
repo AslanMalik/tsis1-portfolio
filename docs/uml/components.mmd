@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph Browser
+        HTML["index.html<br/>semantic structure + English fallback"]
+        CSS["css/style.css"]
+        I18N["js/i18n.js<br/>resolveLang / setLang / current"]
+        MAIN["js/main.js<br/>menu, form validation, reveal"]
+        LS[("localStorage: lang")]
+    end
+    subgraph Server["InfinityFree (Apache)"]
+        HT[".htaccess<br/>UTF-8, HTTPS, headers, 404"]
+        JSON["i18n/kk.json, ru.json, en.json"]
+        NF["404.html"]
+        IMG["img/aslan.webp"]
+    end
+    HTML --> CSS
+    HTML --> I18N
+    HTML --> MAIN
+    I18N -- fetch --> JSON
+    I18N --> LS
+    I18N -- langchange event --> MAIN
+    HT --> NF
+    HTML --> IMG

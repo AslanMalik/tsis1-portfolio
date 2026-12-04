@@ -1,0 +1,70 @@
+# Local test run — 2026-12-04T14:50Z — Chrome — branch release/launch @ f3783a0
+# Command: python -m pytest --browser-channel chrome -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/tsis1-portfolio
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5, playwright-0.10.0
+collecting ... collected 53 items
+
+tests/test_contact.py::test_contact_form_validation_errors[chromium] PASSED [  1%]
+tests/test_contact.py::test_contact_form_whitespace_is_empty[chromium] PASSED [  3%]
+tests/test_contact.py::test_contact_form_valid_builds_mailto[chromium] PASSED [  5%]
+tests/test_deployed.py::test_live_language_and_encoding[chromium-kk] SKIPPED [  7%]
+tests/test_deployed.py::test_live_language_and_encoding[chromium-ru] SKIPPED [  9%]
+tests/test_deployed.py::test_live_language_and_encoding[chromium-en] SKIPPED [ 11%]
+tests/test_deployed.py::test_live_mobile_layout[chromium] SKIPPED (d...) [ 13%]
+tests/test_errors_security.py::test_404_page[chromium] PASSED            [ 15%]
+tests/test_errors_security.py::test_live_404_and_headers[chromium] SKIPPED [ 16%]
+tests/test_errors_security.py::test_live_contact_email_configured[chromium] SKIPPED [ 18%]
+tests/test_language.py::test_switch_language[chromium-kk] PASSED         [ 20%]
+tests/test_language.py::test_switch_language[chromium-ru] PASSED         [ 22%]
+tests/test_language.py::test_switch_language[chromium-en] PASSED         [ 24%]
+tests/test_language.py::test_language_persists_after_reload[chromium] PASSED [ 26%]
+tests/test_language.py::test_lang_query_param[chromium] PASSED           [ 28%]
+tests/test_language.py::test_invalid_lang_falls_back[chromium-?lang=de] PASSED [ 30%]
+tests/test_language.py::test_invalid_lang_falls_back[chromium-?lang=] PASSED [ 32%]
+tests/test_language.py::test_i18n_failure_shows_english_and_notice[chromium] PASSED [ 33%]
+tests/test_language.py::test_storage_unavailable[chromium] PASSED        [ 35%]
+tests/test_language.py::test_rapid_switch_last_wins[chromium] PASSED     [ 37%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-320-en] PASSED  [ 39%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-320-kk] PASSED  [ 41%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-768-en] PASSED  [ 43%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-768-kk] PASSED  [ 45%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-1280-en] PASSED [ 47%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-1280-kk] PASSED [ 49%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-1920-en] PASSED [ 50%]
+tests/test_layout.py::test_no_horizontal_scroll[chromium-1920-kk] PASSED [ 52%]
+tests/test_layout.py::test_mobile_menu_toggle[chromium] PASSED           [ 54%]
+tests/test_layout.py::test_nav_links_scroll_to_sections[chromium] PASSED [ 56%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-light-375-en] PASSED [ 58%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-light-375-kk] PASSED [ 60%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-light-1280-en] PASSED [ 62%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-light-1280-kk] PASSED [ 64%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-375-en] PASSED [ 66%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-375-kk] PASSED [ 67%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-1280-en] PASSED [ 69%]
+tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-1280-kk] PASSED [ 71%]
+tests/test_quality.py::test_page_weight_under_500kb[chromium] PASSED     [ 73%]
+tests/test_quality.py::test_images_have_alt[chromium] PASSED             [ 75%]
+tests/test_review_fixes.py::test_print_shows_all_sections[chromium] PASSED [ 77%]
+tests/test_review_fixes.py::test_failed_translation_notice_does_not_claim_english[chromium] PASSED [ 79%]
+tests/test_review_fixes.py::test_menu_usable_without_javascript[chromium] PASSED [ 81%]
+tests/test_smoke.py::test_page_loads_utf8[chromium] PASSED               [ 83%]
+tests/test_structure.py::test_all_sections_present[chromium] PASSED      [ 84%]
+tests/test_structure.py::test_project_links_safe[chromium] PASSED        [ 86%]
+tests/test_structure.py::test_privacy_statement_present[chromium] PASSED [ 88%]
+tests/test_errors_security.py::test_no_inline_scripts_or_handlers PASSED [ 90%]
+tests/test_errors_security.py::test_no_secrets_in_repo PASSED            [ 92%]
+tests/test_i18n_files.py::test_json_key_parity_and_nonempty PASSED       [ 94%]
+tests/test_i18n_files.py::test_no_placeholder_text PASSED                [ 96%]
+tests/test_review_fixes.py::test_inline_english_matches_en_json PASSED   [ 98%]
+tests/test_review_fixes.py::test_hsts_header_short_max_age PASSED        [100%]
+
+=========================== short test summary info ============================
+SKIPPED [3] tests/test_deployed.py:11: deployed-only check; set BASE_URL=https://...
+SKIPPED [1] tests/test_deployed.py:28: deployed-only check; set BASE_URL=https://...
+SKIPPED [1] tests/test_errors_security.py:45: deployed-only check; set BASE_URL=https://...
+SKIPPED [1] tests/test_errors_security.py:65: deployed-only check; set BASE_URL=https://...
+======================== 47 passed, 6 skipped in 42.84s ========================
