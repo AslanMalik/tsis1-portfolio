@@ -31,7 +31,7 @@
   "projects.p1.desc": "Веб-приложение для управления футбольными командами — мой финальный проект на Spring Boot: REST API, серверные страницы и Spring Security.",
   "projects.p1.stack": "Java · Spring Boot · Spring Data JPA · Spring Security · Thymeleaf · Liquibase · MapStruct · Docker",
   "projects.p2.name": "PersonalTaskTracker",
-  "projects.p2.desc": "Full-stack трекер задач, сделанный вместе с напарницей: клиент на Angular и REST API на Django с JWT-аутентификацией, фильтрацией и ограничением запросов.",
+  "projects.p2.desc": "Full-stack трекер задач, сделанный в команде из двух человек: клиент на Angular и REST API на Django с JWT-аутентификацией, фильтрацией и ограничением запросов.",
   "projects.p2.stack": "Angular · TypeScript · Django REST Framework · JWT",
   "projects.p3.name": "QazaqLearn",
   "projects.p3.desc": "Приложение для изучения языков в стиле Duolingo с AI-чатом для практики. Разрабатываю с ноября 2026 года.",
