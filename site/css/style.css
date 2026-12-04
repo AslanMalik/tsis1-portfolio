@@ -330,3 +330,15 @@ main:focus { outline: none; }
 .not-found { max-width: 40rem; }
 .not-found .code { font-size: 4rem; font-weight: 800; color: var(--accent); margin: 0; }
 .not-found h1 { font-size: 1.5rem; margin-top: var(--space-3); }
+
+/* Without JavaScript the menu button cannot work: show the links instead. */
+.no-js .menu-toggle { display: none; }
+.no-js .site-nav { position: static; display: block; border: 0; }
+.no-js .header-inner { flex-wrap: wrap; }
+
+/* Print: show everything, including sections not yet revealed by scrolling. */
+@media print {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .site-header { position: static; }
+  .menu-toggle, .lang-switch, .skip-link, .contact-form { display: none !important; }
+}

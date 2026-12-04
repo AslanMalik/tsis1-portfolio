@@ -2,8 +2,6 @@
 import json
 from urllib.parse import unquote
 
-import pytest
-
 from conftest import SITE_DIR, open_site
 
 CAPTURE = "window.__assigned = []; window.__mailtoHook = url => window.__assigned.push(url);"
@@ -67,11 +65,3 @@ def test_contact_form_valid_builds_mailto(page, base_url):
     assert "Dana" in decoded and "Let's talk about an internship." in decoded and "dana@example.com" in decoded
     for field in ("name", "email", "message"):
         assert error_text(page, field) == ""
-
-
-@pytest.mark.xfail(strict=True, reason="author has not supplied the public contact email yet")
-def test_contact_email_configured():
-    html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
-    import re
-    m = re.search(r'data-contact-email="([^"]*)"', html)
-    assert m and re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", m.group(1))

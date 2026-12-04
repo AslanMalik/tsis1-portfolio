@@ -13,7 +13,7 @@
   "nav.plans": "Plans",
   "nav.contact": "Contact",
   "lang.label": "Language",
-  "notice.i18nFailed": "Sorry, this translation could not be loaded. The page is shown in English.",
+  "notice.i18nFailed": "Sorry, this translation could not be loaded. The page stays in the current language.",
   "about.title": "Aslan Malik",
   "about.role": "Information Systems student at KBTU · aspiring backend developer",
   "about.intro": "I am a third-year student at Kazakh-British Technical University in Almaty. I build backend services with Java and Python, test software during my QA internship, and mentor first-year students.",

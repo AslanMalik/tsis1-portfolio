@@ -112,6 +112,8 @@
   }
 
   function init() {
+    document.documentElement.classList.remove("no-js");
+    document.documentElement.classList.add("js");
     initMenu();
     initContactForm();
     initReveal();
