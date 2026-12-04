@@ -325,3 +325,8 @@ main:focus { outline: none; }
   .site-nav ul { gap: var(--space-1); }
   .site-nav a { font-size: 0.85rem; }
 }
+
+/* 404 page */
+.not-found { max-width: 40rem; }
+.not-found .code { font-size: 4rem; font-weight: 800; color: var(--accent); margin: 0; }
+.not-found h1 { font-size: 1.5rem; margin-top: var(--space-3); }
