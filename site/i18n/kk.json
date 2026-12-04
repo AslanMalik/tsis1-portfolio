@@ -25,7 +25,7 @@
   "education.school.detail": "Орта мектеп, ҚБТУ-ға түскенге дейін бітірдім",
   "projects.title": "Жобалар",
   "projects.repo": "Репозиторий",
-  "projects.private": "Репозиторий жабық",
+  "projects.private": "Бастапқы код әлі жарияланбаған",
   "projects.newTab": "(жаңа қойындыда ашылады)",
   "projects.p1.name": "Football Manager",
   "projects.p1.desc": "Футбол командаларын басқаруға арналған веб-қосымша — Spring Boot бойынша қорытынды жобам: REST API, серверде жасалатын беттер және Spring Security.",

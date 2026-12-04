@@ -25,7 +25,7 @@
   "education.school.detail": "Средняя школа, окончил до поступления в КБТУ",
   "projects.title": "Проекты",
   "projects.repo": "Репозиторий",
-  "projects.private": "Репозиторий закрыт",
+  "projects.private": "Исходный код пока не опубликован",
   "projects.newTab": "(откроется в новой вкладке)",
   "projects.p1.name": "Football Manager",
   "projects.p1.desc": "Веб-приложение для управления футбольными командами — мой финальный проект на Spring Boot: REST API, серверные страницы и Spring Security.",

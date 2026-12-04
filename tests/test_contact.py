@@ -53,6 +53,7 @@ def test_contact_form_valid_builds_mailto(page, base_url):
     page.add_init_script(CAPTURE)
     open_site(page, base_url)
     address = page.get_attribute("#contact-form", "data-contact-email")
+    assert address == "as_malik@kbtu.kz"
     page.fill("#cf-name", "Dana")
     page.fill("#cf-email", "dana@example.com")
     page.fill("#cf-message", "Hello! Let's talk about an internship.")

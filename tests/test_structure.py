@@ -18,6 +18,9 @@ def test_all_sections_present(page, base_url):
 def test_project_links_safe(page, base_url):
     open_site(page, base_url)
     assert page.locator("article.project").count() == 3
+    hrefs = page.eval_on_selector_all("a.project-link", "els => els.map(e => e.href)")
+    assert hrefs == ["https://github.com/AslanMalik/FootBallManager",
+                     "https://github.com/AslanMalik/Personal-Task-Tracker"]
     links = page.locator("a.project-link")
     for i in range(links.count()):
         a = links.nth(i)
