@@ -41,3 +41,15 @@ def test_privacy_statement_present(page, base_url):
     assert statement.count() == 1
     assert statement.get_attribute("data-i18n") == "privacy.text"
     assert len(statement.text_content().strip()) > 40
+
+
+def test_subjects_match_transcript(page, base_url):
+    """Completed subjects come from the KBTU transcript (names only, no grades)."""
+    open_site(page, base_url)
+    section = page.inner_text("#achievements")
+    for name in ("Algorithms and Data Structures", "Databases", "Object-Oriented Programming and Design",
+                 "Computer Systems Architecture", "Calculus", "Statistics"):
+        assert name in section, name
+    current = page.inner_text("#achievements .current-subjects")
+    assert "Software Development Tools" in current and "Computer Systems" not in current
+    assert "GPA" not in section and not __import__("re").search(r"\b[A-D][+-]?\b \(|\d,\d\d", section)
