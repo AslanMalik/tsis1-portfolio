@@ -1,6 +1,6 @@
 /* Trilingual text switching: kk / ru / en.
  * English text is inline in index.html; this script swaps it for the chosen language.
- * Public API: window.I18n = { SUPPORTED, resolveLang, setLang, current }
+ * Public API: window.I18n = { SUPPORTED, resolveLang, setLang, current, t }
  */
 (function () {
   "use strict";
@@ -106,12 +106,6 @@
       });
     });
     var lang = resolveLang(window.location.search, readStored(), navigator.language);
-    if (lang === DEFAULT_LANG) {
-      document.querySelectorAll("button[data-lang]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === DEFAULT_LANG));
-      });
-      return;
-    }
     setLang(lang, { persist: false });
   }
 
@@ -119,7 +113,9 @@
     SUPPORTED: SUPPORTED.slice(),
     resolveLang: resolveLang,
     setLang: setLang,
-    current: function () { return currentLang; }
+    current: function () { return currentLang; },
+    /** Translated string for `key` in the active language, or undefined if not loaded yet. */
+    t: function (key) { return cache[currentLang] ? cache[currentLang][key] : undefined; }
   };
 
   if (document.readyState === "loading") {

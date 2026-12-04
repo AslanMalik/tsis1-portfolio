@@ -1,4 +1,4 @@
-/* Page behaviour: mobile menu and reveal-on-scroll animations. */
+/* Page behaviour: mobile menu, contact form validation and reveal-on-scroll animations. */
 (function () {
   "use strict";
 
@@ -26,6 +26,73 @@
     });
   }
 
+  /* ---------- Contact form ---------- */
+
+  // English fallback used only if the translation files cannot be loaded.
+  var FALLBACK = {
+    "form.error.nameRequired": "Please enter your name.",
+    "form.error.emailInvalid": "Please enter a valid email address.",
+    "form.error.messageLength": "The message must be between 10 and 1000 characters."
+  };
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /** Returns { field: i18nKey } for every invalid field; empty object when valid. */
+  function validateContact(values) {
+    var errors = {};
+    if (!values.name) errors.name = "form.error.nameRequired";
+    if (!EMAIL_RE.test(values.email)) errors.email = "form.error.emailInvalid";
+    if (values.message.length < 10 || values.message.length > 1000) errors.message = "form.error.messageLength";
+    return errors;
+  }
+
+  function translate(key) {
+    var value = window.I18n && window.I18n.t(key);
+    return typeof value === "string" ? value : FALLBACK[key];
+  }
+
+  function showError(field, key) {
+    var input = document.getElementById("cf-" + field);
+    var out = document.getElementById("cf-" + field + "-error");
+    if (key) {
+      out.setAttribute("data-i18n", key);
+      out.textContent = translate(key);
+      input.setAttribute("aria-invalid", "true");
+    } else {
+      out.removeAttribute("data-i18n");
+      out.textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function buildMailto(address, values) {
+    var subject = "Portfolio contact from " + values.name;
+    var body = values.message + "\n\n— " + values.name + " <" + values.email + ">";
+    return "mailto:" + address + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function initContactForm() {
+    var form = document.getElementById("contact-form");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var values = {
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        message: form.elements.message.value.trim()
+      };
+      var errors = validateContact(values);
+      ["name", "email", "message"].forEach(function (field) { showError(field, errors[field]); });
+      var firstInvalid = form.querySelector("[aria-invalid='true']");
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      var url = buildMailto(form.getAttribute("data-contact-email"), values);
+      // Tests replace window.__mailtoHook to observe the URL without leaving the page.
+      (window.__mailtoHook || function (u) { window.location.assign(u); })(url);
+    });
+  }
+
   function initReveal() {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) return;
@@ -46,6 +113,7 @@
 
   function init() {
     initMenu();
+    initContactForm();
     initReveal();
   }
 
