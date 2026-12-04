@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Aslan Malik — Information Systems student and backend developer</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="Personal website of Aslan Malik, Information Systems student at KBTU in Almaty: education, projects, skills and contacts.">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -25,7 +27,13 @@
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Language">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
     </div>
+    <p id="i18n-notice" class="notice" role="status" hidden data-i18n="notice.i18nFailed">Sorry, this translation could not be loaded. The page is shown in English.</p>
   </header>
 
   <main id="main" tabindex="-1">

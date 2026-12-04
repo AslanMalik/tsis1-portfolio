@@ -57,3 +57,11 @@ def open_site(page, base_url, query=""):
     """Open the home page and wait until i18n has applied a language (if i18n.js is present)."""
     page.goto(f"{base_url}/{query}")
     page.wait_for_load_state("networkidle")
+
+
+@pytest.fixture(autouse=True)
+def _short_timeouts(request):
+    """Fail fast instead of waiting 30 s for a missing element."""
+    if "page" in request.fixturenames:
+        page = request.getfixturevalue("page")
+        page.set_default_timeout(5000)
