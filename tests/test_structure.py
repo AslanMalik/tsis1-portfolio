@@ -11,9 +11,15 @@ def test_all_sections_present(page, base_url):
     assert page.locator("h1").count() == 1
     for landmark in ("header", "nav", "main", "footer"):
         assert page.locator(landmark).count() >= 1, landmark
-    # WebKit (Safari) only tabs to links with Option/Alt held unless the user enables it.
-    page.keyboard.press("Alt+Tab" if page.context.browser.browser_type.name == "webkit" else "Tab")
-    assert page.evaluate("document.activeElement.getAttribute('href')") == "#main"
+    # The skip link is the first focusable element in document order (all engines).
+    first = page.evaluate("""() => [...document.querySelectorAll('a[href], button, input, textarea, select, [tabindex]')]
+        .find(el => el.tabIndex >= 0 && !el.disabled).getAttribute('href')""")
+    assert first == "#main"
+    # Keyboard check: WebKit's Tab key skips links by default (Safari setting), so it is
+    # checked with a real Tab press only in Chromium and Firefox.
+    if page.context.browser.browser_type.name != "webkit":
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.activeElement.getAttribute('href')") == "#main"
 
 
 def test_project_links_safe(page, base_url):
