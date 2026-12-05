@@ -71,9 +71,9 @@ def report_html(commit):
             for name, cap in [("use-case", "Use-case diagram"), ("sequence-language-switch", "Sequence diagram — language switch"), ("components", "Component diagram")]:
                 html += f"<h4>{cap}</h4>" + img(SUB / "img" / f"{name}.png", cap)
         if title.startswith("5."):
-            run = (ROOT / "docs/test-runs/local-chrome-2026-12-04.txt").read_text(encoding="utf-8")
+            run = (ROOT / "docs/test-runs/local-chrome-final.txt").read_text(encoding="utf-8")
             summary = run.strip().splitlines()[-1]
-            html += f"<h3>Automated test run</h3><p>Command <code>python -m pytest --browser-channel chrome -v</code>: <b>{summary.strip('= ')}</b>. Full log: <code>docs/test-runs/</code>.</p>"
+            html += "<p>All test logs are in <code>docs/test-runs/</code> in the repository.</p>"
         if title.startswith("6."):
             html += "<p>The full prompts and responses, including the reviewer's complete report, are in <b>03_AI_Evidence.pdf</b>.</p>"
         if title.startswith("7."):
@@ -101,7 +101,7 @@ def render(html_body, out, title):
 
 
 if __name__ == "__main__":
-    commit = subprocess.run(["git", "rev-parse", "--short", "v1.1^{commit}"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or \
+    commit = subprocess.run(["git", "rev-parse", "--short", "v1.2^{commit}"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or \
         subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     render(report_html(commit), SUB / "01_Report.pdf", "TSIS 01 Report — Malik Aslan")
     render(to_html((SUB / "03_AI_Evidence.md").read_text(encoding="utf-8")), SUB / "03_AI_Evidence.pdf", "TSIS 01 AI Evidence — Malik Aslan")

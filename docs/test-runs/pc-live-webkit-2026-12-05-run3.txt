@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.0.3, pluggy-1.6.0
+rootdir: D:\tsis1-portfolio-git
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.12.1, playwright-0.10.0
+collected 54 items
+
+tests\test_contact.py ...                                                [  5%]
+tests\test_deployed.py ....                                              [ 12%]
+tests\test_errors_security.py ...                                        [ 18%]
+tests\test_language.py ..........                                        [ 37%]
+tests\test_layout.py ..........                                          [ 55%]
+tests\test_quality.py ..........                                         [ 74%]
+tests\test_review_fixes.py ..s                                           [ 79%]
+tests\test_smoke.py .                                                    [ 81%]
+tests\test_structure.py ....                                             [ 88%]
+tests\test_errors_security.py ..                                         [ 92%]
+tests\test_i18n_files.py ..                                              [ 96%]
+tests\test_review_fixes.py ..                                            [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_review_fixes.py:44: live host serves a JavaScript cookie check (aes.js) to clients without JS; checked locally
+================== 53 passed, 1 skipped in 110.67s (0:01:50) ==================
