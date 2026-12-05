@@ -6,7 +6,7 @@
 |---|---|
 | Public URL | https://aslanmalik.freedev.app |
 | Repository | https://github.com/AslanMalik/tsis1-portfolio |
-| Release | tag `v1.1`, commit `{COMMIT}` |
+| Release | tag `v1.2`, commit `{COMMIT}` |
 | Launch date | 4 December 2026 |
 | Vibe-coding platform | Claude Code (Claude Opus 5.5) with the *superpowers* skills — no paid plan bought for this project |
 | Hosting | InfinityFree free hosting, free subdomain, HTTPS |

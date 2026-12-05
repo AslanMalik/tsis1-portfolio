@@ -1,9 +1,20 @@
 # Requirements traceability
 
-Results come from `docs/test-runs/local-chrome-2026-12-04.txt` (47 passed, 6 deployed-only skipped
-locally), `docs/launch/live-checks.md` (live checks L1–L8), the deployed run on my PC
-(`docs/test-runs/deployed-*.txt`) and the manual test (`docs/manual-test.md`).
-Release: tag `v1.1`.
+Final results (release `v1.2`):
+
+| Run | Where | Browsers | Result | Log |
+|---|---|---|---|---|
+| Local, cloud workspace | static server with the production CSP | Chrome | 48 passed, 6 deployed-only skipped | `docs/test-runs/local-chrome-final.txt` |
+| Local, my PC (run 3) | static server with the production CSP | Chromium, Firefox, WebKit | **132 passed**, 18 deployed-only skipped | `docs/test-runs/pc-cross-browser-2026-12-05-run3.txt` |
+| Live, my PC (run 2) | https://aslanmalik.freedev.app | Chromium, Firefox, WebKit | 146 passed, 3 skipped, 1 failed (WebKit skip-link test, D-10) | `docs/test-runs/pc-live-3-browsers-2026-12-05-run2.txt` |
+| Live, my PC (run 2) | https://aslanmalik.freedev.app | Chromium | **53 passed**, 1 skipped | `docs/test-runs/pc-deployed-2026-12-05-run2.txt` |
+| Live, my PC (run 3, after the D-10 fix) | https://aslanmalik.freedev.app | WebKit | **53 passed**, 1 skipped | `docs/test-runs/pc-live-webkit-2026-12-05-run3.txt` |
+| Manual | live site, phone and laptop | — | 10 / 10 checks passed | `docs/manual-test.md` |
+| Live checks in my browser | live site | Chrome | L1–L8 passed | `docs/launch/live-checks.md` |
+
+The one skipped live test (menu without JavaScript) cannot run on the live site because the
+host replaces the page with a JavaScript check for clients without JavaScript; it passes locally
+in all three engines. Run-1 logs with the failures that led to D-10…D-13 are kept in `docs/test-runs/`.
 
 ## Acceptance criteria → tests
 
@@ -33,7 +44,7 @@ Release: tag `v1.1`.
 | NFR-05 Security | `test_no_inline_scripts_or_handlers`, `test_hsts_header_short_max_age`, L1, L4, `test_live_404_and_headers` | Pass |
 | NFR-06 Performance | T17 `test_page_weight_under_500kb` (43 KB loaded in English); Lighthouse mobile run in Chrome DevTools | Pass (page weight) |
 | NFR-07 Maintainability | T09, AC-12 tests; README.md, AGENTS.md | Pass |
-| NFR-08 Compatibility & encoding | T18 cross-browser run (`--browser chromium --browser firefox --browser webkit`) on my PC; L3; `test_live_language_and_encoding` | Pass in Chrome; 3-engine run on my PC |
+| NFR-08 Compatibility & encoding | T18 cross-browser run (`--browser chromium --browser firefox --browser webkit`) on my PC; L3; `test_live_language_and_encoding` | Pass in Chromium, Firefox and WebKit, locally and on the live site |
 
 ## Defects found and fixed
 

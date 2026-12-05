@@ -177,7 +177,7 @@ This is the exact prompt that started code generation (T4 "initial prompt"). It 
 **Output used:** the plan's task order and its test list.
 **Problems found:** the plan assumed Firefox and WebKit could be installed in the cloud workspace, but they could not be downloaded there.
 **Changes made:** the cloud run uses Chrome; the three-engine run is done on my PC (README command).
-**Verification:** `docs/test-runs/local-chrome-2026-12-04.txt`.
+**Verification:** `docs/test-runs/local-chrome-final.txt` and `docs/test-runs/pc-cross-browser-2026-12-05-run3.txt` (132 passed in Chromium, Firefox and WebKit on my PC).
 **My evaluation:** Good. The plan split the work into testable tasks and was honest about what needed my input.
 
 ---
