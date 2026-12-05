@@ -3,6 +3,6 @@ Software Engineering - TSIS #01 - Malik Aslan
 Repository (complete source, README.md, AGENTS.md, diagram sources, licence information):
 https://github.com/AslanMalik/tsis1-portfolio
 
-Release tag: v1.1 (commit 7c53ceb)
+Release tag: v1.2 (commit fd2943a)
 Diagram sources (Mermaid): docs/uml/
 Reused components and licences: docs/design/decisions.md ("Reused components and licences")
