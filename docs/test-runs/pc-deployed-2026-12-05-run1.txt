@@ -1,0 +1,735 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.0.3, pluggy-1.6.0
+rootdir: D:\tsis1-portfolio-git
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.12.1, playwright-0.10.0
+collected 54 items
+
+tests\test_contact.py F..                                                [  5%]
+tests\test_deployed.py ....                                              [ 12%]
+tests\test_errors_security.py ...                                        [ 18%]
+tests\test_language.py ..........                                        [ 37%]
+tests\test_layout.py ......FFF.                                          [ 55%]
+tests\test_quality.py FFFFFFFFF.                                         [ 74%]
+tests\test_review_fixes.py .FF                                           [ 79%]
+tests\test_smoke.py .                                                    [ 81%]
+tests\test_structure.py ....                                             [ 88%]
+tests\test_errors_security.py ..                                         [ 92%]
+tests\test_i18n_files.py ..                                              [ 96%]
+tests\test_review_fixes.py ..                                            [100%]
+
+================================== FAILURES ===================================
+________________ test_contact_form_validation_errors[chromium] ________________
+
+page = <Page url='https://aslanmalik.freedev.app/?i=1'>
+base_url = 'https://aslanmalik.freedev.app'
+
+    def test_contact_form_validation_errors(page, base_url):
+        open_site(page, base_url)
+        en = strings("en")
+        page.click("#contact-form button[type=submit]")
+        assert error_text(page, "name") == en["form.error.nameRequired"]
+        assert error_text(page, "email") == en["form.error.emailInvalid"]
+        assert error_text(page, "message") == en["form.error.messageLength"]
+        assert page.get_attribute("#cf-name", "aria-invalid") == "true"
+        page.click('button[data-lang="kk"]')
+>       page.wait_for_function("() => document.documentElement.lang === 'kk'")
+
+tests\test_contact.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:21268: in wait_for_function
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:1609: in wait_for_function
+    return await self._main_frame.wait_for_function(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:1209: in wait_for_function
+    result = await self._channel.waitForFunction(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D649DD90>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D6549D00>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 5000ms exceeded.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+_________________ test_no_horizontal_scroll[chromium-1920-en] _________________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=en'>
+base_url = 'https://aslanmalik.freedev.app', width = 1920, lang = 'en'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [320, 768, 1280, 1920])
+    def test_no_horizontal_scroll(page, base_url, width, lang):
+        page.set_viewport_size({"width": width, "height": 900})
+>       open_site(page, base_url, f"?lang={lang}")
+
+tests\test_layout.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:58: in open_site
+    page.goto(f"{base_url}/{query}")
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D69885F0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D6916700>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E           Call log:
+E             - navigating to "https://aslanmalik.freedev.app/?lang=en", waiting until "load"
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+_________________ test_no_horizontal_scroll[chromium-1920-kk] _________________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=kk&i=1'>
+base_url = 'https://aslanmalik.freedev.app', width = 1920, lang = 'kk'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [320, 768, 1280, 1920])
+    def test_no_horizontal_scroll(page, base_url, width, lang):
+        page.set_viewport_size({"width": width, "height": 900})
+>       open_site(page, base_url, f"?lang={lang}")
+
+tests\test_layout.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:58: in open_site
+    page.goto(f"{base_url}/{query}")
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D6988870>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D6890540>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E           Call log:
+E             - navigating to "https://aslanmalik.freedev.app/?lang=kk", waiting until "load"
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+______________________ test_mobile_menu_toggle[chromium] ______________________
+
+page = <Page url='https://aslanmalik.freedev.app/?i=1'>
+base_url = 'https://aslanmalik.freedev.app'
+
+    def test_mobile_menu_toggle(page, base_url):
+        page.set_viewport_size({"width": 375, "height": 800})
+>       open_site(page, base_url)
+
+tests\test_layout.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:58: in open_site
+    page.goto(f"{base_url}/{query}")
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D6921C20>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D689E520>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E           Call log:
+E             - navigating to "https://aslanmalik.freedev.app/", waiting until "load"
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+____________ test_axe_no_serious_violations[chromium-light-375-en] ____________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=en&i=1'>
+base_url = 'https://aslanmalik.freedev.app', lang = 'en', width = 375
+scheme = 'light'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+        open_site(page, base_url, f"?lang={lang}")
+        page.wait_for_function("l => document.documentElement.lang === l", arg=lang)
+>       page.add_script_tag(path=str(AXE))
+
+tests\test_quality.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:16038: in add_script_tag
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:515: in add_script_tag
+    return await self._main_frame.add_script_tag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:545: in add_script_tag
+    await self._channel.addScriptTag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D69685F0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D6916480>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-U9T/YbHd1olsVOOTbWZ/NXidkeSSGBcJ+5dRpOZ3JGw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error
+____________ test_axe_no_serious_violations[chromium-light-375-kk] ____________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=kk&i=1'>
+base_url = 'https://aslanmalik.freedev.app', lang = 'kk', width = 375
+scheme = 'light'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+        open_site(page, base_url, f"?lang={lang}")
+        page.wait_for_function("l => document.documentElement.lang === l", arg=lang)
+>       page.add_script_tag(path=str(AXE))
+
+tests\test_quality.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:16038: in add_script_tag
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:515: in add_script_tag
+    return await self._main_frame.add_script_tag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:545: in add_script_tag
+    await self._channel.addScriptTag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D6920FA0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D689DA80>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-U9T/YbHd1olsVOOTbWZ/NXidkeSSGBcJ+5dRpOZ3JGw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error
+___________ test_axe_no_serious_violations[chromium-light-1280-en] ____________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=en&i=1'>
+base_url = 'https://aslanmalik.freedev.app', lang = 'en', width = 1280
+scheme = 'light'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+        open_site(page, base_url, f"?lang={lang}")
+        page.wait_for_function("l => document.documentElement.lang === l", arg=lang)
+>       page.add_script_tag(path=str(AXE))
+
+tests\test_quality.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:16038: in add_script_tag
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:515: in add_script_tag
+    return await self._main_frame.add_script_tag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:545: in add_script_tag
+    await self._channel.addScriptTag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D69692C0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D6885440>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-U9T/YbHd1olsVOOTbWZ/NXidkeSSGBcJ+5dRpOZ3JGw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error
+___________ test_axe_no_serious_violations[chromium-light-1280-kk] ____________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=kk&i=1'>
+base_url = 'https://aslanmalik.freedev.app', lang = 'kk', width = 1280
+scheme = 'light'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+        open_site(page, base_url, f"?lang={lang}")
+        page.wait_for_function("l => document.documentElement.lang === l", arg=lang)
+>       page.add_script_tag(path=str(AXE))
+
+tests\test_quality.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:16038: in add_script_tag
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:515: in add_script_tag
+    return await self._main_frame.add_script_tag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:545: in add_script_tag
+    await self._channel.addScriptTag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D6969AE0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D691C900>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-U9T/YbHd1olsVOOTbWZ/NXidkeSSGBcJ+5dRpOZ3JGw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error
+____________ test_axe_no_serious_violations[chromium-dark-375-en] _____________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=en&i=1'>
+base_url = 'https://aslanmalik.freedev.app', lang = 'en', width = 375
+scheme = 'dark'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+>       open_site(page, base_url, f"?lang={lang}")
+
+tests\test_quality.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:58: in open_site
+    page.goto(f"{base_url}/{query}")
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D6969D10>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D689E5C0>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E           Call log:
+E             - navigating to "https://aslanmalik.freedev.app/?lang=en", waiting until "load"
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+____________ test_axe_no_serious_violations[chromium-dark-375-kk] _____________
+
+page = <Page url='about:blank'>, base_url = 'https://aslanmalik.freedev.app'
+lang = 'kk', width = 375, scheme = 'dark'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+>       open_site(page, base_url, f"?lang={lang}")
+
+tests\test_quality.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:58: in open_site
+    page.goto(f"{base_url}/{query}")
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D6968B90>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D69079C0>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.goto: net::ERR_NETWORK_CHANGED at https://aslanmalik.freedev.app/?lang=kk
+E           Call log:
+E             - navigating to "https://aslanmalik.freedev.app/?lang=kk", waiting until "load"
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error
+____________ test_axe_no_serious_violations[chromium-dark-1280-en] ____________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=en&i=1'>
+base_url = 'https://aslanmalik.freedev.app', lang = 'en', width = 1280
+scheme = 'dark'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+        open_site(page, base_url, f"?lang={lang}")
+        page.wait_for_function("l => document.documentElement.lang === l", arg=lang)
+>       page.add_script_tag(path=str(AXE))
+
+tests\test_quality.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:16038: in add_script_tag
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:515: in add_script_tag
+    return await self._main_frame.add_script_tag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:545: in add_script_tag
+    await self._channel.addScriptTag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D6968D70>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D6915580>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-U9T/YbHd1olsVOOTbWZ/NXidkeSSGBcJ+5dRpOZ3JGw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error
+____________ test_axe_no_serious_violations[chromium-dark-1280-kk] ____________
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=kk&i=1'>
+base_url = 'https://aslanmalik.freedev.app', lang = 'kk', width = 1280
+scheme = 'dark'
+
+    @pytest.mark.parametrize("lang", ["en", "kk"])
+    @pytest.mark.parametrize("width", [375, 1280])
+    @pytest.mark.parametrize("scheme", ["light", "dark"])
+    def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+        open_site(page, base_url, f"?lang={lang}")
+        page.wait_for_function("l => document.documentElement.lang === l", arg=lang)
+>       page.add_script_tag(path=str(AXE))
+
+tests\test_quality.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:16038: in add_script_tag
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:515: in add_script_tag
+    return await self._main_frame.add_script_tag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:545: in add_script_tag
+    await self._channel.addScriptTag(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D69692C0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D6916340>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-U9T/YbHd1olsVOOTbWZ/NXidkeSSGBcJ+5dRpOZ3JGw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error
+___________________ test_page_weight_under_500kb[chromium] ____________________
+
+page = <Page url='https://aslanmalik.freedev.app/?i=1'>
+base_url = 'https://aslanmalik.freedev.app'
+
+    def test_page_weight_under_500kb(page, base_url):
+        sizes = []
+        page.on("response", lambda r: sizes.append(len(r.body()) if r.ok else 0))
+>       open_site(page, base_url)
+
+tests\test_quality.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:58: in open_site
+    page.goto(f"{base_url}/{query}")
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000284D696B2A0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x00000284D689EA20>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E           Call log:
+E             - navigating to "https://aslanmalik.freedev.app/", waiting until "load"
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+_______ test_failed_translation_notice_does_not_claim_english[chromium] _______
+
+page = <Page url='https://aslanmalik.freedev.app/?lang=ru&i=1'>
+base_url = 'https://aslanmalik.freedev.app'
+
+    def test_failed_translation_notice_does_not_claim_english(page, base_url):
+        """R3: in RU, a failed kk.json must not say the page is shown in English."""
+        page.route("**/i18n/kk.json", lambda route: route.abort())
+>       open_site(page, base_url, "?lang=ru")
+
+tests\test_review_fixes.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:59: in open_site
+    page.wait_for_load_state("networkidle")
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py:21329: in wait_for_load_state
+    self._sync(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py:694: in wait_for_load_state
+    return await self._main_frame.wait_for_load_state(state=state, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py:338: in wait_for_load_state
+    await waiter.wait_for_event(self._event_emitter, "loadstate", predicate)
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\waiter.py:201: in wait_for_promise
+    raise rewrite_error_message(
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\waiter.py:184: in wait_for_promise
+    result = await race([promise, *self._failures])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitables = [<Future pending cb=[_handled() at C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\...te-packages\playwright\_impl\utils\tasks.py:33]>, <Future finished exception=TimeoutError('Timeout 5000ms exceeded.')>]
+
+    async def race(awaitables: Sequence[Awaitable[Any]]) -> Any:
+        """`Promise.race(awaitables)`: the result, or the error, of the first awaitable
+        that settles. When several have settled, the first in the list wins.
+    
+        The coroutines in the list run as tasks, which are cancelled when the race ends.
+        A future or a task in the list runs on, as in JS. The errors of the losers are
+        marked as handled, as Promise.race() handles them.
+        """
+        futures: List["asyncio.Future[Any]"] = []
+        owned: List["asyncio.Future[Any]"] = []
+        for awaitable in awaitables:
+            if asyncio.isfuture(awaitable):
+                futures.append(awaitable)
+            else:
+                task: "asyncio.Future[Any]" = asyncio.ensure_future(awaitable)
+                futures.append(task)
+                owned.append(task)
+        for future in futures:
+            future.add_done_callback(_handled)
+        try:
+            await asyncio.wait(futures, return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            winner = next((f for f in futures if f.done()), None)
+            for task in owned:
+                if task is not winner:
+                    task.cancel()
+        assert winner is not None
+>       return winner.result()
+               ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.TimeoutError: Page.wait_for_load_state: Timeout 5000ms exceeded.
+
+C:\Users\Work\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\tasks.py:131: TimeoutError
+________________ test_menu_usable_without_javascript[chromium] ________________
+
+browser = <Browser type=<BrowserType name=chromium executable_path=C:\Users\Work\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe> version=159.0.8154.6>
+base_url = 'https://aslanmalik.freedev.app'
+
+    def test_menu_usable_without_javascript(browser, base_url):
+        """R7: with JS disabled on a phone, nav links are visible and the dead toggle is hidden."""
+        context = browser.new_context(java_script_enabled=False, viewport={"width": 375, "height": 800})
+        page = context.new_page()
+        page.goto(f"{base_url}/")
+        assert page.locator("#menu-toggle").is_hidden()
+>       assert page.locator('#site-nav a[href="#projects"]').is_visible()
+E       assert False
+E        +  where False = is_visible()
+E        +    where is_visible = <Locator frame=<Frame name= url='https://aslanmalik.freedev.app/'> selector='#site-nav a[href="#projects"]'>.is_visible
+E        +      where <Locator frame=<Frame name= url='https://aslanmalik.freedev.app/'> selector='#site-nav a[href="#projects"]'> = locator('#site-nav a[href="#projects"]')
+E        +        where locator = <Page url='https://aslanmalik.freedev.app/'>.locator
+
+tests\test_review_fixes.py:45: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_contact.py::test_contact_form_validation_errors[chromium]
+FAILED tests/test_layout.py::test_no_horizontal_scroll[chromium-1920-en] - pl...
+FAILED tests/test_layout.py::test_no_horizontal_scroll[chromium-1920-kk] - pl...
+FAILED tests/test_layout.py::test_mobile_menu_toggle[chromium] - playwright._...
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-light-375-en]
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-light-375-kk]
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-light-1280-en]
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-light-1280-kk]
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-375-en]
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-375-kk]
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-1280-en]
+FAILED tests/test_quality.py::test_axe_no_serious_violations[chromium-dark-1280-kk]
+FAILED tests/test_quality.py::test_page_weight_under_500kb[chromium] - playwr...
+FAILED tests/test_review_fixes.py::test_failed_translation_notice_does_not_claim_english[chromium]
+FAILED tests/test_review_fixes.py::test_menu_usable_without_javascript[chromium]
+================== 15 failed, 39 passed in 190.56s (0:03:10) ==================

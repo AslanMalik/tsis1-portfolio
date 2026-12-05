@@ -1,0 +1,65 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.0.3, pluggy-1.6.0
+rootdir: D:\tsis1-portfolio-git
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.12.1, playwright-0.10.0
+collected 150 items
+
+tests\test_contact.py ...                                                [  2%]
+tests\test_deployed.py ssss                                              [  4%]
+tests\test_errors_security.py .ss                                        [  6%]
+tests\test_language.py ..........                                        [ 13%]
+tests\test_layout.py ..........                                          [ 20%]
+tests\test_quality.py ..........                                         [ 26%]
+tests\test_review_fixes.py ...                                           [ 28%]
+tests\test_smoke.py .                                                    [ 29%]
+tests\test_structure.py ....                                             [ 32%]
+tests\test_contact.py ...                                                [ 34%]
+tests\test_deployed.py ssss                                              [ 36%]
+tests\test_errors_security.py .ss                                        [ 38%]
+tests\test_language.py ..........                                        [ 45%]
+tests\test_layout.py ..........                                          [ 52%]
+tests\test_quality.py ..........                                         [ 58%]
+tests\test_review_fixes.py ...                                           [ 60%]
+tests\test_smoke.py .                                                    [ 61%]
+tests\test_structure.py ....                                             [ 64%]
+tests\test_contact.py ...                                                [ 66%]
+tests\test_deployed.py ssss                                              [ 68%]
+tests\test_errors_security.py .ss                                        [ 70%]
+tests\test_language.py ..........                                        [ 77%]
+tests\test_layout.py ..........                                          [ 84%]
+tests\test_quality.py ..........                                         [ 90%]
+tests\test_review_fixes.py ...                                           [ 92%]
+tests\test_smoke.py .                                                    [ 93%]
+tests\test_structure.py F...                                             [ 96%]
+tests\test_errors_security.py ..                                         [ 97%]
+tests\test_i18n_files.py ..                                              [ 98%]
+tests\test_review_fixes.py ..                                            [100%]
+
+================================== FAILURES ===================================
+______________________ test_all_sections_present[webkit] ______________________
+
+page = <Page url='http://127.0.0.1:25640/'>, base_url = 'http://127.0.0.1:25640'
+
+    def test_all_sections_present(page, base_url):
+        open_site(page, base_url)
+        for sid in SECTIONS:
+            assert page.locator(f"main #{sid}").count() == 1, sid
+        assert page.locator("h1").count() == 1
+        for landmark in ("header", "nav", "main", "footer"):
+            assert page.locator(landmark).count() >= 1, landmark
+        page.keyboard.press("Tab")
+>       assert page.evaluate("document.activeElement.getAttribute('href')") == "#main"
+E       assert None == '#main'
+E        +  where None = evaluate("document.activeElement.getAttribute('href')")
+E        +    where evaluate = <Page url='http://127.0.0.1:25640/'>.evaluate
+
+tests\test_structure.py:15: AssertionError
+=========================== short test summary info ===========================
+SKIPPED [9] tests\test_deployed.py:11: deployed-only check; set BASE_URL=https://...
+SKIPPED [3] tests\test_deployed.py:28: deployed-only check; set BASE_URL=https://...
+SKIPPED [3] tests\test_errors_security.py:45: deployed-only check; set BASE_URL=https://...
+SKIPPED [3] tests\test_errors_security.py:65: deployed-only check; set BASE_URL=https://...
+FAILED tests/test_structure.py::test_all_sections_present[webkit] - assert No...
+============ 1 failed, 131 passed, 18 skipped in 141.63s (0:02:21) ============
