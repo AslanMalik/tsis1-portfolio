@@ -10,6 +10,8 @@ import pytest
 
 SITE_DIR = Path(__file__).resolve().parent.parent / "site"
 LANGS = ("kk", "ru", "en")
+CSP = next(line.split('"')[1] for line in (SITE_DIR / ".htaccess").read_text(encoding="utf-8").splitlines()
+           if "Content-Security-Policy" in line)
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -19,6 +21,11 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
                       ".js": "text/javascript; charset=utf-8",
                       ".css": "text/css; charset=utf-8",
                       ".webp": "image/webp"}
+
+    def end_headers(self):
+        # Same Content-Security-Policy as site/.htaccess, so local runs catch CSP problems too.
+        self.send_header("Content-Security-Policy", CSP)
+        super().end_headers()
 
     def log_message(self, *args):
         pass
@@ -61,7 +68,8 @@ def open_site(page, base_url, query=""):
 
 @pytest.fixture(autouse=True)
 def _short_timeouts(request):
-    """Fail fast instead of waiting 30 s for a missing element."""
+    """Fail fast locally; allow 30 s against the slow free host (live run)."""
     if "page" in request.fixturenames:
         page = request.getfixturevalue("page")
-        page.set_default_timeout(5000)
+        live = os.environ.get("BASE_URL", "").startswith("https://")
+        page.set_default_timeout(30000 if live else 5000)

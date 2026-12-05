@@ -11,8 +11,12 @@ AXE = Path(__file__).parent / "vendor" / "axe.min.js"
 @pytest.mark.parametrize("lang", ["en", "kk"])
 @pytest.mark.parametrize("width", [375, 1280])
 @pytest.mark.parametrize("scheme", ["light", "dark"])
-def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
-    page.set_viewport_size({"width": width, "height": 900})
+def test_axe_no_serious_violations(browser, base_url, lang, width, scheme):
+    # The site's CSP (correctly) blocks injected scripts, so this audit context bypasses CSP
+    # only to load the axe-core test tool; the page itself is unchanged.
+    context = browser.new_context(bypass_csp=True, viewport={"width": width, "height": 900})
+    page = context.new_page()
+    page.set_default_timeout(30000 if base_url.startswith("https://") else 5000)
     page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
     open_site(page, base_url, f"?lang={lang}")
     page.wait_for_function("l => document.documentElement.lang === l", arg=lang)
@@ -20,6 +24,7 @@ def test_axe_no_serious_violations(page, base_url, lang, width, scheme):
     result = page.evaluate("async () => await axe.run(document, { resultTypes: ['violations'] })")
     serious = [(v["id"], v["impact"], [n["target"] for n in v["nodes"]][:3])
                for v in result["violations"] if v["impact"] in ("serious", "critical")]
+    context.close()
     assert serious == []
 
 

@@ -11,7 +11,8 @@ def test_all_sections_present(page, base_url):
     assert page.locator("h1").count() == 1
     for landmark in ("header", "nav", "main", "footer"):
         assert page.locator(landmark).count() >= 1, landmark
-    page.keyboard.press("Tab")
+    # WebKit (Safari) only tabs to links with Option/Alt held unless the user enables it.
+    page.keyboard.press("Alt+Tab" if page.context.browser.browser_type.name == "webkit" else "Tab")
     assert page.evaluate("document.activeElement.getAttribute('href')") == "#main"
 
 
